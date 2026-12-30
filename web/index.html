@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <title>Cadence</title>
+  <link rel="icon" href="/cadence-symbol.svg">
+  <link rel="preload" href="/ClashGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/import.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to editor</a>
+  <header class="appbar">
+    <div class="nav">
+      <div class="brand"><img src="/cadence.svg" alt="Cadence" width="360" height="100"></div>
+      <div class="divider"></div>
+      <button class="btn plain library" id="library" aria-label="Open library"><i data-icon="FolderClosed"></i><span>Library</span><span id="count"></span><i data-icon="ChevronDown" class="sm"></i></button>
+      <div class="spacer"></div>
+      <button id="import" class="btn plain" aria-label="Import files" title="Import audio and transcripts"><i data-icon="Plus"></i>Import<span class="suffix">&nbsp;files</span></button>
+      <input type="file" id="project-picker" hidden multiple accept=".cadence">
+      <button id="open-project" class="btn outline" aria-label="Open project" title="Open a .cadence file (Ctrl / ⌘ O)"><i data-icon="FolderOpen"></i>Open<span class="suffix">&nbsp;project</span></button>
+      <div class="save-actions">
+        <button id="export" class="btn primary" disabled aria-label="Save project" title="Download a .cadence file with audio and edits (Ctrl / ⌘ S)"><i data-icon="Download"></i>Save<span class="suffix">&nbsp;project</span></button>
+        <button id="export-options" class="btn primary" disabled aria-label="Other export formats" aria-haspopup="dialog" title="Other export formats"><i data-icon="ChevronDown" class="sm"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="doc" hidden>
+      <div class="titlebar">
+        <h1 id="title"></h1>
+        <span id="sample" class="badge">Sample</span>
+        <div class="anchor">
+          <button class="icon" aria-label="File options" id="options" title="File options" aria-haspopup="menu"><i data-icon="Ellipsis"></i></button>
+          <div id="doc-menu" class="menu" hidden></div>
+        </div>
+        <div class="spacer"></div>
+        <span id="saved" role="status" class="subtle"></span>
+        <div class="divider"></div>
+        <button class="icon" id="undo" title="Undo (Ctrl / ⌘ Z)" aria-label="Undo"><i data-icon="Undo2"></i></button>
+        <button class="icon" id="redo" title="Redo (Ctrl / ⌘ Shift Z)" aria-label="Redo"><i data-icon="Redo2"></i></button>
+      </div>
+      <div id="message" role="status" hidden></div>
+      <div id="editor" hidden>
+        <section class="panel player" aria-label="Word timing editor">
+          <span id="selection" class="sr-only" aria-live="polite"></span>
+          <div id="timeline" tabindex="0" role="group" aria-describedby="selection" aria-label="Audio waveform. Select a word and drag its edges, or press Enter to edit its times.">
+            <canvas id="ruler" aria-hidden="true"></canvas>
+            <canvas id="signal" aria-hidden="true"></canvas>
+            <div id="region"></div>
+            <div id="labels"></div>
+            <div id="playhead" aria-hidden="true"></div>
+            <div id="handles"></div>
+          </div>
+          <div id="track" role="scrollbar" tabindex="0" aria-controls="timeline" aria-label="Scroll through audio" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100"><div id="thumb"></div></div>
+          <div class="transport">
+            <div class="time"><span id="elapsed"></span><span class="slash">/</span><span id="duration"></span></div>
+            <div class="controls">
+              <button class="icon" id="prev" aria-label="Previous word" title="Previous word (←)"><i data-icon="SkipBack"></i></button>
+              <button class="play" id="play" title="Play (Space)" aria-label="Play"><i data-icon="Play"></i></button>
+              <button class="icon" id="next" aria-label="Next word" title="Next word (→)"><i data-icon="SkipForward"></i></button>
+            </div>
+            <div class="tools">
+              <label class="speed" title="Playback speed"><span id="rate">1×</span><i class="sm" data-icon="ChevronDown"></i>
+                <select id="speed" aria-label="Playback speed">
+                  <option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option>
+                  <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+                </select>
+              </label>
+              <div class="divider"></div>
+              <button class="icon" id="minus" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="ZoomOut"></i></button>
+              <input type="range" min="0" max="100" id="zoom" aria-label="Waveform zoom">
+              <button class="icon" id="plus" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="ZoomIn"></i></button>
+            </div>
+          </div>
+        </section>
+        <section class="panel transcript" aria-label="Transcript">
+          <div class="transcript-head">
+            <h2>Transcript</h2><span id="words-count" class="subtle"></span>
+            <button id="range-edit" class="btn" hidden></button>
+            <div class="spacer"></div>
+            <button id="search" class="icon" aria-label="Search transcript" title="Search transcript (Ctrl / ⌘ F)"><i data-icon="Search"></i></button>
+            <div class="divider"></div>
+            <button id="edit" class="btn plain"><i data-icon="Pencil"></i>Edit<span class="suffix">&nbsp;text</span></button>
+          </div>
+          <div id="find" hidden>
+            <input type="search" id="query" placeholder="Find in transcript" aria-label="Find words">
+            <small id="matches" role="status"></small>
+            <button class="icon" id="back" title="Previous match" aria-label="Previous match"><i data-icon="ChevronLeft"></i></button>
+            <button class="icon" id="forward" title="Next match" aria-label="Next match"><i data-icon="ChevronRight"></i></button>
+            <button class="icon" id="close-find" title="Close search" aria-label="Close search"><i data-icon="X"></i></button>
+          </div>
+          <div id="text"></div>
+        </section>
+        <div class="foot">
+          <span class="hint"><i data-icon="MousePointer2"></i>Drag a word’s edges to adjust timing. Drag across the transcript to select a range.</span>
+          <button id="keys" class="btn plain"><i data-icon="Keyboard"></i>Shortcuts</button>
+        </div>
+      </div>
+    </section>
+    <section id="empty" class="panel" hidden>
+      <i data-icon="AudioLines"></i><h1>Align audio with a transcript</h1>
+      <p>Drop a .cadence project here, or add audio and a transcript.</p>
+      <button id="empty-import" class="btn primary"><i data-icon="Plus"></i>Import files</button>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="drop" hidden><i data-icon="FileUp"></i>Drop files to open</div>
+</body>
+</html>

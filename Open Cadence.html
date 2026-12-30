@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: file:; font-src data: file:; base-uri 'none'; form-action 'none'">
+<title>Open Cadence</title>
+<style>
+@font-face { font-family:Clash; src:url("./web/ClashGrotesk-Variable.woff2") format("woff2"); font-weight:200 700; font-display:swap }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; background:#fff; color:#121212; font:460 1.0625rem/1.45 Clash,system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+main { width:min(34rem,90vw); padding:2rem 0 3rem }
+header { display:flex; justify-content:space-between; align-items:center; gap:.75rem; margin-bottom:2.2rem }
+img { width:min(11rem,48%); height:auto }
+select,button { cursor:pointer; color:inherit; font:inherit; font-weight:550 }
+select { font-size:.94rem; border:1px solid #dedede; border-radius:.6rem; background:white; min-height:2.5rem; padding:0 .65rem }
+h1 { font-size:clamp(1.65rem,5vw,2.05rem); line-height:1.17; letter-spacing:-.025em; margin:0 0 1.55rem; font-weight:605 }
+ol { list-style:none; counter-reset:step; padding:0; margin:0 }
+li { counter-increment:step; position:relative; padding:.05rem 0 0 2.6rem; margin:1.45rem 0; min-height:1.9rem }
+li::before { content:counter(step); position:absolute; display:grid; place-items:center; inset:0 auto auto 0; background:#efefef; color:#202020; width:1.7rem; height:1.7rem; font-size:.92rem; border-radius:50%; font-weight:590 }
+strong { font-weight:600 }
+p { margin:.4rem 0 0; color:#535353; font-size:.985rem }
+code { background:#f5f5f5; border-radius:.4rem; padding:.15rem .3rem; color:#222; font:.88rem/1.55 ui-monospace,monospace }
+#command { display:block; overflow-wrap:anywhere; padding:.8rem 1rem; margin:.7rem 0; font-size:.82rem; white-space:pre-wrap; user-select:all; -webkit-user-select:all; direction:ltr; unicode-bidi:isolate }
+summary { width:fit-content; cursor:pointer; font-size:.93rem; color:#535353; padding:.55rem 0 }
+button { border:0; border-radius:.65rem; background:#101010; color:white; font-size:1rem; padding:.75rem 1.2rem; display:flex; align-items:center; gap:.55rem }
+button:hover { background:#333 }
+:focus-visible { outline:3px solid #111; outline-offset:4px }
+footer { margin-top:1.9rem; border-top:1px solid #e1e1e1; padding-top:1rem }
+a { color:#111; font-weight:550; text-underline-offset:.18rem }
+footer p { line-height:1.5 }
+small { color:#606060; font-size:.875rem; display:block; margin-top:.8rem }
+#fallback { margin:1rem 0 }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img alt="Cadence" width="360" height="100" src="./web/cadence.svg">
+    <select id="platform" aria-label="Operating system" hidden>
+      <option value="mac">Mac</option><option value="windows">Windows</option><option value="linux">Linux</option>
+    </select>
+  </header>
+  <h1>Start Cadence on this computer</h1>
+  <div id="fallback">
+    <p><strong>Mac and Linux</strong> — Open Terminal and type <code>sh</code> followed by a space. Drag <strong>start.sh</strong> from the Cadence folder into Terminal and press Return.</p>
+    <p><strong>Windows</strong> — Double-click <strong>Start Cadence.bat</strong> in the extracted folder.</p>
+  </div>
+  <ol id="shell" hidden>
+    <li>Copy the startup command for this folder.
+      <details id="preview">
+        <summary>View command</summary>
+        <code id="command" dir="ltr"></code>
+      </details>
+      <button id="copy" type="button">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>
+        <span id="caption">Copy command</span>
+      </button>
+      <p id="notice" role="status"></p>
+    </li>
+    <li id="terminal">Open <strong>Terminal</strong>.</li>
+    <li id="paste">Paste the command and press <strong>Return</strong>.</li>
+  </ol>
+  <ol id="windows" hidden>
+    <li>Return to the extracted <strong>Cadence Local</strong> folder.</li>
+    <li>Double-click <strong>Start Cadence.bat</strong>.</li>
+  </ol>
+  <footer>
+    <p>Cadence opens in your browser. Keep the command window open while you work.</p>
+    <p>Already running? <a href="http://127.0.0.1:8765/" rel="noreferrer">Open the local editor</a></p>
+    <small id="requirements">Your first alignment needs internet and 4 GB of free space.</small>
+  </footer>
+</main>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const platform = get('platform');
+  const device = navigator.userAgentData?.platform || navigator.platform || '';
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent) || (/Mac/.test(device) && navigator.maxTouchPoints > 1)) {
+    get('fallback').textContent = 'Extract this ZIP on a Mac, Windows or Linux computer and open this page there.';
+    document.querySelector('footer').hidden = true;
+    return;
+  }
+  platform.value = /win/i.test(device) ? 'windows' : /linux/i.test(device) ? 'linux' : 'mac';
+  platform.hidden = false;
+  let command = '';
+  try {
+    const script = new URL('./start.sh', location.href);
+    const path = decodeURIComponent(script.pathname);
+    // Resolve on this device only. Avoid putting the account name on the clipboard.
+    if (script.protocol === 'file:' && !script.host && path.startsWith('/') &&
+        !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/.test(path)) {
+      const home = path.match(/^\/(?:Users|home)\/(?!Shared\/|Public\/)[^/]+(?=\/)/i);
+      const prefix = home ? '"$HOME"' : '';
+      const suffix = home ? path.slice(home[0].length) : path;
+      command = "/bin/sh " + prefix + "'" + suffix.replaceAll("'", "'\\''") + "'";
+    }
+  } catch { /* Manual instructions remain available. */ }
+  get('command').textContent = command;
+  function render() {
+    const windows = platform.value === 'windows', mac = platform.value === 'mac';
+    get('windows').hidden = !windows;
+    get('shell').hidden = windows || !command;
+    get('fallback').hidden = windows || !!command;
+    get('terminal').innerHTML = mac
+      ? 'Press <strong>⌘ Space</strong>, type <strong>Terminal</strong> and press <strong>Return</strong>.'
+      : 'Open <strong>Terminal</strong>.';
+    get('paste').innerHTML = mac
+      ? 'Paste with <strong>⌘ V</strong> and press <strong>Return</strong>.'
+      : 'Paste with <strong>Ctrl Shift V</strong> and press <strong>Enter</strong>.';
+    get('requirements').textContent = 'First alignment requires ' +
+      (mac ? 'Apple silicon and macOS 14 or later' : windows ? '64-bit Windows on Intel or AMD' : '64-bit Linux with glibc 2.28 or later') +
+      ', internet access and 4 GB of free space.';
+    get('preview').open = false;
+    get('caption').textContent = 'Copy command';
+    get('notice').textContent = '';
+  }
+  platform.onchange = render;
+  render();
+  get('copy').onclick = async () => {
+    if (!command) return;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(command);
+      copied = true;
+    } catch {
+      get('preview').open = true;
+      const range = document.createRange();
+      range.selectNodeContents(get('command'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try { copied = document.execCommand('copy'); } catch {}
+    }
+    get('caption').textContent = copied ? 'Copied' : 'Copy command';
+    get('notice').textContent = copied ? '' : 'Select the command above and press ' +
+      (platform.value === 'mac' ? '⌘ C' : 'Ctrl C') + ' to copy.';
+  };
+})();
+</script>
+</body>
+</html>

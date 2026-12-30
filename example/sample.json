@@ -1,0 +1,575 @@
+{
+  "name": "Down the Rabbit Hole",
+  "language": "en",
+  "words": [
+    {
+      "text": "Alice",
+      "start": 0.24,
+      "end": 0.6
+    },
+    {
+      "text": "was",
+      "start": 0.61,
+      "end": 0.76
+    },
+    {
+      "text": "beginning",
+      "start": 0.76,
+      "end": 1.17
+    },
+    {
+      "text": "to",
+      "start": 1.17,
+      "end": 1.26
+    },
+    {
+      "text": "get",
+      "start": 1.26,
+      "end": 1.43
+    },
+    {
+      "text": "very",
+      "start": 1.43,
+      "end": 1.86
+    },
+    {
+      "text": "tired",
+      "start": 1.86,
+      "end": 2.32
+    },
+    {
+      "text": "of",
+      "start": 2.32,
+      "end": 2.43
+    },
+    {
+      "text": "sitting",
+      "start": 2.43,
+      "end": 2.73
+    },
+    {
+      "text": "by",
+      "start": 2.73,
+      "end": 2.86
+    },
+    {
+      "text": "her",
+      "start": 2.86,
+      "end": 3.01
+    },
+    {
+      "text": "sister",
+      "start": 3.01,
+      "end": 3.42
+    },
+    {
+      "text": "on",
+      "start": 3.42,
+      "end": 3.55
+    },
+    {
+      "text": "the",
+      "start": 3.55,
+      "end": 3.63
+    },
+    {
+      "text": "bank,",
+      "start": 3.63,
+      "end": 4.02
+    },
+    {
+      "text": "and",
+      "start": 4.31,
+      "end": 4.46
+    },
+    {
+      "text": "of",
+      "start": 4.46,
+      "end": 4.55
+    },
+    {
+      "text": "having",
+      "start": 4.55,
+      "end": 4.82
+    },
+    {
+      "text": "nothing",
+      "start": 4.82,
+      "end": 5.1
+    },
+    {
+      "text": "to",
+      "start": 5.1,
+      "end": 5.2
+    },
+    {
+      "text": "do.",
+      "start": 5.2,
+      "end": 5.56
+    },
+    {
+      "text": "Once",
+      "start": 6.23,
+      "end": 6.47
+    },
+    {
+      "text": "or",
+      "start": 6.47,
+      "end": 6.55
+    },
+    {
+      "text": "twice",
+      "start": 6.55,
+      "end": 7.12
+    },
+    {
+      "text": "she",
+      "start": 7.17,
+      "end": 7.33
+    },
+    {
+      "text": "had",
+      "start": 7.33,
+      "end": 7.57
+    },
+    {
+      "text": "peeped",
+      "start": 7.58,
+      "end": 7.93
+    },
+    {
+      "text": "into",
+      "start": 7.94,
+      "end": 8.15
+    },
+    {
+      "text": "the",
+      "start": 8.15,
+      "end": 8.23
+    },
+    {
+      "text": "book",
+      "start": 8.23,
+      "end": 8.44
+    },
+    {
+      "text": "her",
+      "start": 8.45,
+      "end": 8.61
+    },
+    {
+      "text": "sister",
+      "start": 8.61,
+      "end": 8.97
+    },
+    {
+      "text": "was",
+      "start": 8.97,
+      "end": 9.14
+    },
+    {
+      "text": "reading,",
+      "start": 9.14,
+      "end": 9.46
+    },
+    {
+      "text": "but",
+      "start": 9.84,
+      "end": 9.97
+    },
+    {
+      "text": "it",
+      "start": 9.97,
+      "end": 10.08
+    },
+    {
+      "text": "had",
+      "start": 10.08,
+      "end": 10.29
+    },
+    {
+      "text": "no",
+      "start": 10.29,
+      "end": 10.46
+    },
+    {
+      "text": "pictures",
+      "start": 10.46,
+      "end": 10.95
+    },
+    {
+      "text": "or",
+      "start": 10.95,
+      "end": 11.05
+    },
+    {
+      "text": "conversations",
+      "start": 11.05,
+      "end": 11.86
+    },
+    {
+      "text": "in",
+      "start": 11.86,
+      "end": 11.98
+    },
+    {
+      "text": "it.",
+      "start": 11.98,
+      "end": 12.14
+    },
+    {
+      "text": "“And",
+      "start": 12.81,
+      "end": 12.96
+    },
+    {
+      "text": "what",
+      "start": 12.96,
+      "end": 13.15
+    },
+    {
+      "text": "is",
+      "start": 13.15,
+      "end": 13.28
+    },
+    {
+      "text": "the",
+      "start": 13.28,
+      "end": 13.38
+    },
+    {
+      "text": "use",
+      "start": 13.38,
+      "end": 13.7
+    },
+    {
+      "text": "of",
+      "start": 13.7,
+      "end": 13.79
+    },
+    {
+      "text": "a",
+      "start": 13.79,
+      "end": 13.86
+    },
+    {
+      "text": "book,”",
+      "start": 13.86,
+      "end": 14.38
+    },
+    {
+      "text": "thought",
+      "start": 14.58,
+      "end": 14.85
+    },
+    {
+      "text": "Alice,",
+      "start": 14.85,
+      "end": 15.27
+    },
+    {
+      "text": "“without",
+      "start": 15.73,
+      "end": 16.15
+    },
+    {
+      "text": "pictures",
+      "start": 16.16,
+      "end": 16.75
+    },
+    {
+      "text": "or",
+      "start": 16.75,
+      "end": 16.86
+    },
+    {
+      "text": "conversations?”",
+      "start": 16.86,
+      "end": 17.95
+    },
+    {
+      "text": "So",
+      "start": 19.49,
+      "end": 19.65
+    },
+    {
+      "text": "she",
+      "start": 19.65,
+      "end": 19.79
+    },
+    {
+      "text": "was",
+      "start": 19.79,
+      "end": 19.94
+    },
+    {
+      "text": "considering",
+      "start": 19.94,
+      "end": 20.56
+    },
+    {
+      "text": "in",
+      "start": 20.56,
+      "end": 20.65
+    },
+    {
+      "text": "her",
+      "start": 20.65,
+      "end": 20.84
+    },
+    {
+      "text": "own",
+      "start": 20.84,
+      "end": 21.04
+    },
+    {
+      "text": "mind,",
+      "start": 21.04,
+      "end": 21.46
+    },
+    {
+      "text": "as",
+      "start": 21.66,
+      "end": 21.8
+    },
+    {
+      "text": "well",
+      "start": 21.8,
+      "end": 21.96
+    },
+    {
+      "text": "as",
+      "start": 21.96,
+      "end": 22.06
+    },
+    {
+      "text": "she",
+      "start": 22.06,
+      "end": 22.18
+    },
+    {
+      "text": "could,",
+      "start": 22.18,
+      "end": 22.64
+    },
+    {
+      "text": "for",
+      "start": 23.01,
+      "end": 23.2
+    },
+    {
+      "text": "the",
+      "start": 23.2,
+      "end": 23.28
+    },
+    {
+      "text": "hot",
+      "start": 23.28,
+      "end": 23.58
+    },
+    {
+      "text": "day",
+      "start": 23.58,
+      "end": 23.82
+    },
+    {
+      "text": "made",
+      "start": 23.82,
+      "end": 24.03
+    },
+    {
+      "text": "her",
+      "start": 24.03,
+      "end": 24.16
+    },
+    {
+      "text": "feel",
+      "start": 24.16,
+      "end": 24.41
+    },
+    {
+      "text": "very",
+      "start": 24.41,
+      "end": 24.64
+    },
+    {
+      "text": "sleepy",
+      "start": 24.64,
+      "end": 25.1
+    },
+    {
+      "text": "and",
+      "start": 25.11,
+      "end": 25.24
+    },
+    {
+      "text": "stupid,",
+      "start": 25.24,
+      "end": 25.64
+    },
+    {
+      "text": "whether",
+      "start": 26.37,
+      "end": 26.7
+    },
+    {
+      "text": "the",
+      "start": 26.7,
+      "end": 26.81
+    },
+    {
+      "text": "pleasure",
+      "start": 26.81,
+      "end": 27.25
+    },
+    {
+      "text": "of",
+      "start": 27.25,
+      "end": 27.39
+    },
+    {
+      "text": "making",
+      "start": 27.39,
+      "end": 27.68
+    },
+    {
+      "text": "a",
+      "start": 27.68,
+      "end": 27.75
+    },
+    {
+      "text": "daisy",
+      "start": 27.75,
+      "end": 28.18
+    },
+    {
+      "text": "chain",
+      "start": 28.18,
+      "end": 28.65
+    },
+    {
+      "text": "would",
+      "start": 28.65,
+      "end": 28.85
+    },
+    {
+      "text": "be",
+      "start": 28.85,
+      "end": 28.98
+    },
+    {
+      "text": "worth",
+      "start": 28.98,
+      "end": 29.3
+    },
+    {
+      "text": "the",
+      "start": 29.31,
+      "end": 29.39
+    },
+    {
+      "text": "trouble",
+      "start": 29.39,
+      "end": 29.78
+    },
+    {
+      "text": "of",
+      "start": 29.78,
+      "end": 29.9
+    },
+    {
+      "text": "getting",
+      "start": 29.9,
+      "end": 30.21
+    },
+    {
+      "text": "up",
+      "start": 30.21,
+      "end": 30.41
+    },
+    {
+      "text": "and",
+      "start": 30.41,
+      "end": 30.64
+    },
+    {
+      "text": "picking",
+      "start": 30.64,
+      "end": 30.98
+    },
+    {
+      "text": "the",
+      "start": 30.98,
+      "end": 31.06
+    },
+    {
+      "text": "daisies,",
+      "start": 31.06,
+      "end": 31.6
+    },
+    {
+      "text": "when",
+      "start": 32.2,
+      "end": 32.49
+    },
+    {
+      "text": "suddenly",
+      "start": 32.49,
+      "end": 33.01
+    },
+    {
+      "text": "a",
+      "start": 33.01,
+      "end": 33.09
+    },
+    {
+      "text": "White",
+      "start": 33.09,
+      "end": 33.44
+    },
+    {
+      "text": "Rabbit",
+      "start": 33.44,
+      "end": 33.87
+    },
+    {
+      "text": "with",
+      "start": 33.94,
+      "end": 34.1
+    },
+    {
+      "text": "pink",
+      "start": 34.15,
+      "end": 34.4
+    },
+    {
+      "text": "eyes",
+      "start": 34.45,
+      "end": 34.94
+    },
+    {
+      "text": "ran",
+      "start": 35.06,
+      "end": 35.34
+    },
+    {
+      "text": "close",
+      "start": 35.34,
+      "end": 35.65
+    },
+    {
+      "text": "by",
+      "start": 35.65,
+      "end": 35.86
+    },
+    {
+      "text": "her.",
+      "start": 35.86,
+      "end": 36.17
+    }
+  ],
+  "transcript": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do. Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it. “And what is the use of a book,” thought Alice, “without pictures or conversations?”\n\nSo she was considering in her own mind, as well as she could, for the hot day made her feel very sleepy and stupid, whether the pleasure of making a daisy chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.",
+  "duration": 36.72,
+  "unaligned": [],
+  "warning": ""
+}

@@ -1,0 +1,72 @@
+CADENCE   /   LOCAL EDITION
+Local word alignment
+
+OPEN
+If Cadence is already running, save your work and close its Terminal
+or command window first. Extract the whole ZIP into a fresh folder.
+Keep its contents together.
+
+  Mac         Double-click Open Cadence.html, then Copy command.
+              Press Command + Space, type Terminal and press Return.
+              Paste with Command + V and press Return.
+
+  Windows     Double-click Start Cadence.bat.
+
+  Linux       Open Open Cadence.html and copy the command into Terminal.
+
+If copying is unavailable on Mac or Linux, type sh followed by a space
+in Terminal. Drag the file start.sh from the app folder into Terminal,
+then press Return. In the source download, start.sh is at the top level.
+
+Keep the terminal window open. If a browser tab doesn't appear, open
+http://127.0.0.1:8765/ in a current browser. To stop, press Ctrl+C in
+the terminal window.
+
+For the first alignment on a new computer, allow several minutes online
+and at least 4 GB of free disk space. The app installs the speech model
+and its tools once. Audio and transcripts stay on your computer.
+Try the sample immediately, even before the model is installed.
+
+UPDATING ON WINDOWS
+Open the new Start Cadence.bat from the extracted folder. Use the same
+Windows account to see existing projects in Library. If a previous
+alignment failed, choose Review transcript, then Align words.
+
+Cadence now loads one model layer at a time on Windows. If Windows still
+reports error 1455, close other programs and retry. If it persists, ask
+IT about a system-managed paging file. Cadence never changes this setting.
+For library errors 126 or 1114, ask IT to check the current Microsoft
+Visual C++ v14 Redistributable (x64) and other dependencies.
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+ALIGN
+Choose Import files or drag recordings and transcripts into the window.
+For a batch, use matching names such as Take 1.wav and Take 1.txt.
+You can also paste the words after adding audio. Choose the language and
+click Align audio. Include repetitions and fillers for the best results.
+
+ADJUST
+Click a word to jump to it. Space plays or pauses the recording.
+Shift+Space plays just the selection. Drag a black handle to adjust an
+edge. Drag across the transcript to select several words, then move a
+selected word block or click Shift words. Double-click a word to enter
+times or correct its spelling.
+
+Edit text runs alignment again. Use the three dots beside the title to
+duplicate a file first if you want to keep your previous timings.
+
+SAVE AND REOPEN
+Cadence saves edits to Library on this computer. The last project opens
+when you come back. Choose Library to find others, newest first.
+
+Save project downloads a .cadence file with the recording, transcript
+and word timings. Use Save project again for a copy with later edits.
+Choose Open project or drop a .cadence file into Cadence to edit a copy.
+No separate audio, transcript or new alignment is needed.
+
+For other formats, click the arrow beside Save project. To save several
+projects, select them in Library and click Export. Unzip the download
+before opening the individual .cadence files.
+
+Requires Apple silicon with macOS 14+, 64-bit Windows on Intel/AMD,
+or a recent 64-bit Linux system on Intel/AMD or ARM with glibc 2.28+.
